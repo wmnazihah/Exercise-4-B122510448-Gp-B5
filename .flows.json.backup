@@ -1,0 +1,357 @@
+[
+    {
+        "id": "3af21e1257c31917",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "f8620d0edc5b9470",
+        "type": "tab",
+        "label": "Exercise 3",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "9ada7bf6c54ac40e",
+        "type": "tab",
+        "label": "Exercise 4",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "766d2f81f96beab1",
+        "type": "mqtt-broker",
+        "name": "",
+        "broker": "host.docker.internal",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "b88fa898b764b3a9",
+        "type": "http in",
+        "z": "3af21e1257c31917",
+        "name": "Receive Telemetry",
+        "url": "/api/sensor",
+        "method": "post",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 250,
+        "y": 140,
+        "wires": [
+            [
+                "7d46aa107e825843",
+                "c587fcac7e88afc9"
+            ]
+        ]
+    },
+    {
+        "id": "7d46aa107e825843",
+        "type": "http response",
+        "z": "3af21e1257c31917",
+        "name": "Response",
+        "statusCode": "200",
+        "headers": {},
+        "x": 720,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "c587fcac7e88afc9",
+        "type": "debug",
+        "z": "3af21e1257c31917",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 460,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "3391706408a7d66d",
+        "type": "http in",
+        "z": "3af21e1257c31917",
+        "name": "Receive Telemetry (1)",
+        "url": "/api/sensor",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 240,
+        "y": 300,
+        "wires": [
+            [
+                "f64e4c7c661f87e5",
+                "c587fcac7e88afc9"
+            ]
+        ]
+    },
+    {
+        "id": "f64e4c7c661f87e5",
+        "type": "function",
+        "z": "3af21e1257c31917",
+        "name": "function 1",
+        "func": "msg.payload=\n{\n    \"sensor_id\": \"ESP32_01\",\n    \"temperature\": 24.5,\n    \"humidity\": 60\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 520,
+        "y": 300,
+        "wires": [
+            [
+                "7d46aa107e825843"
+            ]
+        ]
+    },
+    {
+        "id": "6169df093db2afae",
+        "type": "http in",
+        "z": "f8620d0edc5b9470",
+        "name": "",
+        "url": "/api/sensor?id=1&id=2&id=3",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 410,
+        "y": 160,
+        "wires": [
+            [
+                "6df477ff239c6889",
+                "4d38b5b5bb671553"
+            ]
+        ]
+    },
+    {
+        "id": "6df477ff239c6889",
+        "type": "debug",
+        "z": "f8620d0edc5b9470",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 760,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "dfbd7ccda74d2c86",
+        "type": "http in",
+        "z": "f8620d0edc5b9470",
+        "name": "",
+        "url": "/api/telemetry",
+        "method": "get",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 370,
+        "y": 260,
+        "wires": [
+            [
+                "6df477ff239c6889",
+                "4d38b5b5bb671553"
+            ]
+        ]
+    },
+    {
+        "id": "4d38b5b5bb671553",
+        "type": "http response",
+        "z": "f8620d0edc5b9470",
+        "name": "",
+        "statusCode": "",
+        "headers": {},
+        "x": 750,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "90753aadc55b9cc4",
+        "type": "http in",
+        "z": "f8620d0edc5b9470",
+        "name": "",
+        "url": "/api/secure-data",
+        "method": "post",
+        "upload": false,
+        "skipBodyParsing": false,
+        "swaggerDoc": "",
+        "x": 360,
+        "y": 360,
+        "wires": [
+            [
+                "6df477ff239c6889",
+                "4d38b5b5bb671553"
+            ]
+        ]
+    },
+    {
+        "id": "7efc0c598397edc0",
+        "type": "inject",
+        "z": "9ada7bf6c54ac40e",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": " {\"temperature\": 25.5, \"sensor\": \"ESP32_02\"}",
+        "payloadType": "json",
+        "x": 230,
+        "y": 160,
+        "wires": [
+            [
+                "4ca418b1f1767453"
+            ]
+        ]
+    },
+    {
+        "id": "4ca418b1f1767453",
+        "type": "mqtt out",
+        "z": "9ada7bf6c54ac40e",
+        "name": "",
+        "topic": "campus/lab1/temperature",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "766d2f81f96beab1",
+        "x": 570,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "4c220e69bb8ded2e",
+        "type": "inject",
+        "z": "9ada7bf6c54ac40e",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": " {\"temperature\": 30, \"sensor\": \"ESP32_01\"}",
+        "payloadType": "json",
+        "x": 230,
+        "y": 240,
+        "wires": [
+            [
+                "289bf9b195ac685a"
+            ]
+        ]
+    },
+    {
+        "id": "289bf9b195ac685a",
+        "type": "mqtt out",
+        "z": "9ada7bf6c54ac40e",
+        "name": "",
+        "topic": "campus/lab2/temperature",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "766d2f81f96beab1",
+        "x": 570,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "c78750b330ad4991",
+        "type": "inject",
+        "z": "9ada7bf6c54ac40e",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": " {\"Humidity\": 10, \"sensor\": \"ESP32_01\"}",
+        "payloadType": "json",
+        "x": 230,
+        "y": 320,
+        "wires": [
+            [
+                "aa5327efb6342a4a"
+            ]
+        ]
+    },
+    {
+        "id": "aa5327efb6342a4a",
+        "type": "mqtt out",
+        "z": "9ada7bf6c54ac40e",
+        "name": "",
+        "topic": "campus/lab1/humidity",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "766d2f81f96beab1",
+        "x": 560,
+        "y": 320,
+        "wires": []
+    }
+]
